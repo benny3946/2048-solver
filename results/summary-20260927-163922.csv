@@ -1,0 +1,4 @@
+policy,games,mean_score,median_score,best_score,max_tile_dist,reach_2048_pct,mean_moves,moves_per_sec,llm_calls,fallback_rate,mean_llm_latency_ms,reasoning_detected
+llm,3,1433.3,1456.0,1552,128:3,0.0,144.0,0.47,432,0.0,2115.1,0
+expectimax,3,1929.3,1936.0,1952,256:3,0.0,150.0,33.2,0,0.0,0.0,0
+hybrid,3,1930.7,1948.0,1956,256:3,0.0,150.0,0.4,450,0.0,2449.2,0

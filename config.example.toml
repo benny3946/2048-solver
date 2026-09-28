@@ -1,0 +1,31 @@
+# Copy to config.toml to override defaults (CLI flags override this file).
+
+[llm]
+backend = "ollama"              # "ollama" or "llamacpp"
+model = "qwen3.5:4b"            # keep <= ~4B at Q4 on a 16 GB shared-memory iGPU
+ollama_url = "http://127.0.0.1:11434"
+llamacpp_url = "http://127.0.0.1:8080"
+num_ctx = 2048
+num_gpu = 999                   # Ollama: layers on GPU (999 = all, 0 = CPU only)
+keep_alive = "30m"              # Ollama: keep the model loaded between moves
+temperature = 0.0
+max_tokens = 8
+max_tokens_reason = 32
+reason_max_chars = 40
+legal_only_enum = false         # true: output enum = legal moves only (no fallbacks possible)
+strict_no_think = false         # true: abort if a response contains a reasoning block
+
+[solver]
+depth = 0                       # 0 = adaptive (3; 4 when <= 3 empty cells)
+prob_cutoff = 0.0001
+
+[hybrid]
+want_reason = false             # a short reason costs ~25 extra output tokens (~3.5 s on an iGPU)
+
+[browser]
+url = "https://play2048.co/"    # or https://play2048.co/classic (no power-ups)
+headless = false
+keep_going = true
+max_moves = 0
+settle_timeout_ms = 3000
+block_third_party = true

@@ -1,0 +1,21 @@
+LLM backend: ollama @ http://127.0.0.1:11434, model qwen3.5:4b (warm-up 1.2s, load 0.0s)
+== llm: 3 games (seed=0, workers=1) ==
+  [llm] game 0 seed=0 score=1292 max=128 moves=132 0.5 mv/s llm=2126ms fb=0
+  [llm] game 1 seed=1 score=1552 max=128 moves=150 0.5 mv/s llm=2110ms fb=0 (max-moves)
+  [llm] game 2 seed=2 score=1456 max=128 moves=150 0.5 mv/s llm=2110ms fb=0
+== expectimax: 3 games (seed=0, workers=7) ==
+  [expectimax] game 0 seed=0 score=1900 max=256 moves=150 35.9 mv/s (max-moves)
+  [expectimax] game 1 seed=1 score=1952 max=256 moves=150 42.2 mv/s (max-moves)
+  [expectimax] game 2 seed=2 score=1936 max=256 moves=150 25.8 mv/s (max-moves)
+== hybrid: 3 games (seed=0, workers=1) ==
+  [hybrid] game 0 seed=0 score=1956 max=256 moves=150 0.4 mv/s llm=2472ms fb=0 (max-moves)
+  [hybrid] game 1 seed=1 score=1888 max=256 moves=150 0.4 mv/s llm=2436ms fb=0 (max-moves)
+  [hybrid] game 2 seed=2 score=1948 max=256 moves=150 0.4 mv/s llm=2439ms fb=0 (max-moves)
+
+policy      games      mean    median    best  >=2048     mv/s fallback  llm ms  max-tile distribution
+------------------------------------------------------------------------------------------------------
+llm             3      1433      1456    1552      0%      0.5     0.0%    2115  128:3
+expectimax      3      1929      1936    1952      0%     33.2        -       -  256:3
+hybrid          3      1931      1948    1956      0%      0.4     0.0%    2449  256:3
+
+Wrote results\games-20260927-163922.csv and results\summary-20260927-163922.csv and results\llm-calls-final.jsonl
