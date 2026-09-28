@@ -155,7 +155,7 @@ class Play2048:
 
         self._pw = sync_playwright().start()
         self._browser = self._pw.chromium.launch(
-            headless=self.cfg.headless, args=self.cfg.chromium_args, slow_mo=self.cfg.slow_mo_ms
+            channel="msedge", headless=self.cfg.headless, args=self.cfg.chromium_args, slow_mo=self.cfg.slow_mo_ms
         )
         ctx = self._browser.new_context(viewport={"width": 900, "height": 900}, reduced_motion="reduce")
         ctx.add_init_script(HOOK_JS)
